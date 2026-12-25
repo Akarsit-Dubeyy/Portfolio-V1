@@ -2,9 +2,12 @@
 
 Personal developer portfolio showcasing computer science fundamentals (**C, DSA, recursion, and OS**) alongside **AI-assisted web development workflows**, built with zero frameworks using pure **HTML5, CSS3, and Vanilla JavaScript**.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-portfolio--v1-c4f042?style=flat-square&logo=cloudflare&logoColor=white)](https://portfolio-v1.akarsit-dubey.workers.dev/)
 [![GitHub](https://img.shields.io/badge/GitHub-Akarsit--Dubeyy-181717?style=flat-square&logo=github)](https://github.com/Akarsit-Dubeyy)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](./LICENSE)
-[![Hosting: Vercel](https://img.shields.io/badge/Hosting-Vercel-000000?style=flat-square&logo=vercel)](https://vercel.com)
+[![Hosting: Cloudflare](https://img.shields.io/badge/Hosting-Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://portfolio-v1.akarsit-dubey.workers.dev/)
+
+**Live Site:** [portfolio-v1.akarsit-dubey.workers.dev](https://portfolio-v1.akarsit-dubey.workers.dev/)
 
 > **Version note:** This is `v1` of my portfolio, intentionally kept versioned as a snapshot of my early learning and engineering journey.
 
@@ -36,12 +39,12 @@ Designed to stay fast, lightweight, and easy to inspect — no build tools, no e
 | Styling | CSS3 (Custom Properties, Grid, Flexbox) |
 | Logic | Vanilla JavaScript (ES6+, Canvas API, IntersectionObserver) |
 | Data | GitHub Public REST API (read-only, no API key required) |
-| Deployment | Vercel |
+| Deployment | Cloudflare Workers (Static Assets) |
 
 ## Project Structure
 
 ```text
-portfolio-v1/
+Portfolio-V1/
 ├── index.html
 ├── styles.css
 ├── script.js
@@ -53,8 +56,8 @@ portfolio-v1/
 ## Run Locally
 
 ```bash
-git clone https://github.com/Akarsit-Dubeyy/portfolio-v1.git
-cd portfolio-v1
+git clone https://github.com/Akarsit-Dubeyy/Portfolio-V1.git
+cd Portfolio-V1
 ```
 
 Open `index.html` in a browser, or start a quick local server:
@@ -65,10 +68,10 @@ python -m http.server 8000
 
 ## Deployment
 
-Deployed via **Vercel** directly from the `main` branch:
-- **Framework Preset:** `Other`
+Deployed via **Cloudflare Workers (Static Assets)** directly from the `main` branch of `Portfolio-V1`:
+- **Live URL:** [`https://portfolio-v1.akarsit-dubey.workers.dev/`](https://portfolio-v1.akarsit-dubey.workers.dev/)
 - **Build Command:** None (static site)
-- **Output Directory:** `.`
+- **Auto-Deploy:** Updates automatically on every push to `main`
 
 ## Security & Privacy
 
