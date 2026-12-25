@@ -1,30 +1,78 @@
-# Akarsit Dubey — Portfolio (`akarsit.dev`)
+# Portfolio v1 — Akarsit Dubey
 
-Personal portfolio built with pure **HTML, CSS, and Vanilla JavaScript** for [`github.com/Akarsit-Dubeyy`](https://github.com/Akarsit-Dubeyy).
+Personal developer portfolio showcasing computer science fundamentals (**C, DSA, recursion, and OS**) alongside **AI-assisted web development workflows**, built with zero frameworks using pure **HTML5, CSS3, and Vanilla JavaScript**.
 
-## What's Inside
-- **Live GitHub Sync** — pulls your latest profile info and any newly pushed public repos automatically via the GitHub API (with an instant offline fallback).
-- **30 Days of C Tracker** — clickable Day 01–30 grid inspecting your real files from `30-Days-Of-C`.
-- **Interactive Lab** — runnable browser-native ports of your C programs (`armstrong-range.c`, `decimal-to-binary.c`, `prime-range.c`, `recursive-gcd.c`, `recursive-palindrome.c`) paired with the actual C source snippets.
-- **Command Palette (`Ctrl+K`)** — built-in mini shell supporting `whoami`, `repos`, `day 1..5`, `lab`, `theme`, `github`, `help`, and `clear`.
-- **Dark / Light Theme** — persisted in `localStorage`, plus responsive layout and reduced-motion support.
+[![GitHub](https://img.shields.io/badge/GitHub-Akarsit--Dubeyy-181717?style=flat-square&logo=github)](https://github.com/Akarsit-Dubeyy)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](./LICENSE)
+[![Hosting: Vercel](https://img.shields.io/badge/Hosting-Vercel-000000?style=flat-square&logo=vercel)](https://vercel.com)
+
+> **Version note:** This is `v1` of my portfolio, intentionally kept versioned as a snapshot of my early learning and engineering journey.
+
+---
+
+## Overview
+
+Designed to stay fast, lightweight, and easy to inspect — no build tools, no external JS dependencies, and no exposed secrets. Every algorithm snippet displayed in the interactive lab matches the exact C source files in [`30-Days-Of-C`](https://github.com/Akarsit-Dubeyy/30-Days-Of-C).
+
+## Key Features
+
+- **Live GitHub Sync** — Fetches public profile stats and newly pushed repositories from GitHub's unauthenticated REST API, with an instant offline fallback.
+- **30 Days of C Tracker** — Interactive Day 01–30 grid linking directly to each completed folder and `.c` file on GitHub.
+- **Interactive Algorithm Lab** — Browser-native JavaScript ports of my actual C programs (`armstrong-range.c`, `decimal-to-binary.c`, `binary-to-decimal.c`, `prime-range.c`, `recursive-gcd.c`, `recursive-lcm.c`, and `recursive-palindrome.c`), displayed side by side with the original C code.
+- **Command Palette (`Ctrl+K`)** — Keyboard-accessible mini shell supporting `whoami`, `repos`, `day 1..5`, `lab`, `theme`, `github`, `help`, and `clear`.
+- **Responsive & Accessible** — Dark/light theme toggle persisted in `localStorage`, mobile navigation drawer, semantic HTML, and `prefers-reduced-motion` support.
+
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Markup | HTML5 |
+| Styling | CSS3 (Custom Properties, Grid, Flexbox) |
+| Logic | Vanilla JavaScript (ES6+, Canvas API, IntersectionObserver) |
+| Data | GitHub Public REST API (read-only, no API key required) |
+| Deployment | Vercel |
+
+## Project Structure
+
+```text
+portfolio-v1/
+├── index.html
+├── styles.css
+├── script.js
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
 ## Run Locally
-Double-click `index.html`, or run a quick local server:
+
+```bash
+git clone https://github.com/Akarsit-Dubeyy/portfolio-v1.git
+cd portfolio-v1
+```
+
+Open `index.html` in a browser, or start a quick local server:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+## Deployment
 
-## Customize Your Projects
-1. **Add new projects** in `BASE_PROJECTS` inside [`script.js`](./script.js) (new public GitHub repos also appear automatically).
-2. **Update 30 Days of C** by appending new entries to `DAYS_DATA` inside [`script.js`](./script.js).
-3. **Update colors/fonts** via the CSS variables at the top of [`styles.css`](./styles.css).
+Deployed via **Vercel** directly from the `main` branch:
+- **Framework Preset:** `Other`
+- **Build Command:** None (static site)
+- **Output Directory:** `.`
 
-## Host Free on GitHub Pages
-1. Create a public repo named **`Akarsit-Dubeyy.github.io`**.
-2. Push `index.html`, `styles.css`, `script.js`, and `README.md` to the `main` branch.
-3. In **Settings → Pages**, ensure source is set to **`main` / `(root)`**.
-4. Your portfolio goes live at `https://akarsit-dubeyy.github.io/`!
+## Security & Privacy
+
+This repository contains zero API keys, tokens, credentials, or private personal data. Only public GitHub profile details and unauthenticated public endpoints are used.
+
+## Contact
+
+- **GitHub:** [@Akarsit-Dubeyy](https://github.com/Akarsit-Dubeyy)
+- **Location:** Uttar Pradesh, India
+
+## License
+
+Released under the [MIT License](./LICENSE) &copy; 2026 Akarsit Dubey.
