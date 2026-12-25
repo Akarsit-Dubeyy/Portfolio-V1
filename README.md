@@ -14,6 +14,12 @@ Personal developer portfolio showcasing computer science fundamentals (**C, DSA,
 
 Designed to stay fast, lightweight, and easy to inspect — no build tools, no external JS dependencies, and no exposed secrets. Every algorithm snippet displayed in the interactive lab matches the exact C source files in [`30-Days-Of-C`](https://github.com/Akarsit-Dubeyy/30-Days-Of-C).
 
+## AI-Assisted Workflow
+
+- **Core Logic First** — Solve C and DSA problems independently (`30-Days-Of-C`) to build genuine programming fundamentals.
+- **Faster Iteration** — Leverage AI tools for UI prototyping, refactoring, debugging, and clear technical documentation.
+- **Review & Verify** — Validate every output against real source files, keep code dependency-free, and ship clean commits.
+
 ## Key Features
 
 - **Live GitHub Sync** — Fetches public profile stats and newly pushed repositories from GitHub's unauthenticated REST API, with an instant offline fallback.
