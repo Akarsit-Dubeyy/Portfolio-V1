@@ -149,17 +149,32 @@
   const mobileMenuBtn = $("#mobileMenuBtn");
   const siteNav = $("#siteNav");
 
-  mobileMenuBtn.addEventListener("click", () => {
+  function closeMobileMenu() {
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
+    siteNav.classList.remove("open");
+  }
+
+  mobileMenuBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
     const isOpen = mobileMenuBtn.getAttribute("aria-expanded") === "true";
     mobileMenuBtn.setAttribute("aria-expanded", String(!isOpen));
     siteNav.classList.toggle("open", !isOpen);
   });
 
   $$("#siteNav a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileMenuBtn.setAttribute("aria-expanded", "false");
-      siteNav.classList.remove("open");
-    });
+    link.addEventListener("click", closeMobileMenu);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (siteNav.classList.contains("open") && !siteNav.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+      closeMobileMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && siteNav.classList.contains("open")) {
+      closeMobileMenu();
+    }
   });
 
   const scrollProgress = $("#scrollProgress");
@@ -187,7 +202,12 @@
 
   function initHeroCanvas() {
     const canvas = $("#heroCanvas");
-    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      !canvas ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.innerWidth <= 760
+    ) return;
     const ctx = canvas.getContext("2d");
     let width = 0;
     let height = 0;
@@ -842,6 +862,16 @@ int pallindrome(int number){
   $$(".lab-tab").forEach((tab) => {
     tab.addEventListener("click", () => loadLabDemo(tab.dataset.demo));
   });
+
+  const labCodePanel = $("#labCodePanel");
+  const toggleCodeBtn = $("#toggleCodeBtn");
+  if (toggleCodeBtn && labCodePanel) {
+    toggleCodeBtn.addEventListener("click", () => {
+      const open = labCodePanel.classList.toggle("open");
+      toggleCodeBtn.setAttribute("aria-expanded", String(open));
+      toggleCodeBtn.textContent = open ? "Hide code" : "Show code";
+    });
+  }
 
   $("#copyCodeBtn").addEventListener("click", () => {
     const text = $("#labCodeBlock").textContent;
