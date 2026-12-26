@@ -55,6 +55,16 @@
         "Day-05/decimal-to-binary.c",
       ],
     },
+    {
+      day: 6,
+      focus: "Number properties & digit manipulation",
+      summary: "Converted numbers to words and implemented range detectors for both perfect numbers and strong numbers.",
+      files: [
+        "Day-06/number-to-words.c",
+        "Day-06/perfect-number-range.c",
+        "Day-06/strong-number-range.c",
+      ],
+    },
   ];
 
   const BASE_PROJECTS = [
@@ -67,23 +77,22 @@
       category: ["c-dsa", "open-source"],
       badges: [
         { text: "Featured Repo", tone: "accent" },
-        { text: "Day 05 / 30", tone: "indigo" },
+        { text: "Day 06 / 30", tone: "indigo" },
       ],
       tags: ["C", "GCC", "VS Code", "Recursion", "Git"],
       featured: true,
-      stats: "15 C programs",
+      stats: "18 C programs",
     },
     {
       id: "portfolio",
-      title: "akarsit.dev — Interactive Portfolio",
+      title: "Portfolio-V1",
       description:
         "Zero-framework portfolio built with HTML, CSS & vanilla JS — pairing CS fundamentals with AI-assisted engineering workflows, live GitHub sync, and an in-browser C algorithm lab.",
-      url: "#lab",
-      category: ["web-ai"],
+      url: "https://github.com/Akarsit-Dubeyy/Portfolio-V1",
+      category: ["web-ai", "open-source"],
       badges: [{ text: "AI-Assisted Build", tone: "accent" }],
-      tags: ["HTML5", "CSS3", "Vanilla JS", "Canvas", "Responsive"],
-      stats: "Zero dependencies",
-      internal: true,
+      tags: ["HTML5", "CSS3", "Vanilla JS", "Cloudflare", "Responsive"],
+      stats: "Live site",
     },
     {
       id: "profile-readme",
@@ -96,22 +105,27 @@
       tags: ["Markdown", "GitHub", "Open Source"],
       stats: "Profile repo",
     },
-    {
-      id: "next-build",
-      title: "Next Build Slot",
-      description:
-        "Open slot ready for the next interactive web app, developer tool, or DSA visualizer. Add it to BASE_PROJECTS or push to GitHub to sync automatically.",
-      url: "https://github.com/Akarsit-Dubeyy?tab=repositories",
-      category: ["web-ai", "c-dsa"],
-      badges: [{ text: "Coming Soon", tone: "default" }],
-      tags: ["JavaScript", "AI Workflows", "DSA Visualizer"],
-      stats: "In progress",
-      isSlot: true,
-    },
   ];
 
   let allProjects = [...BASE_PROJECTS];
   let activeFilter = "all";
+
+  function formatPct(daysCount) {
+    const raw = (daysCount / 30) * 100;
+    return Number.isInteger(raw) ? `${raw}%` : `${raw.toFixed(1)}%`;
+  }
+
+  function getChallengeStats() {
+    const completedDays = DAYS_DATA.length;
+    const totalPrograms = DAYS_DATA.reduce((sum, d) => sum + d.files.length, 0);
+    const pct = Math.min(100, (completedDays / 30) * 100);
+    const pctLabel = formatPct(completedDays);
+    const latestFiles = DAYS_DATA.slice()
+      .reverse()
+      .flatMap((d) => d.files)
+      .slice(0, 4);
+    return { completedDays, totalPrograms, pct, pctLabel, latestFiles };
+  }
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -327,6 +341,10 @@
           : `target="_blank" rel="noopener noreferrer"`;
 
         if (p.featured && activeFilter === "all") {
+          const stats = getChallengeStats();
+          const previewRows = stats.latestFiles
+            .map((file) => `<div><span>${escapeHtml(file)}</span><span>✓</span></div>`)
+            .join("");
           return `
             <article class="project-card featured">
               <div>
@@ -342,14 +360,11 @@
               <div class="featured-preview font-mono">
                 <div class="preview-head">
                   <span>30-Days-Of-C progress</span>
-                  <span class="accent">16.7%</span>
+                  <span class="accent">${stats.pctLabel}</span>
                 </div>
-                <div class="preview-bar"><span></span></div>
+                <div class="preview-bar"><span style="width:${stats.pct.toFixed(1)}%"></span></div>
                 <div class="preview-files">
-                  <div><span>Day-05/armstrong-range.c</span><span>✓</span></div>
-                  <div><span>Day-05/binary-to-decimal.c</span><span>✓</span></div>
-                  <div><span>Day-05/decimal-to-binary.c</span><span>✓</span></div>
-                  <div><span>Day-04/recursive-gcd.c</span><span>✓</span></div>
+                  ${previewRows}
                 </div>
               </div>
             </article>
@@ -389,7 +404,32 @@
 
   renderProjects();
 
-  let selectedDay = 5;
+  let selectedDay = DAYS_DATA.length;
+
+  function updateChallengeUI() {
+    const stats = getChallengeStats();
+    const padded = String(stats.completedDays).padStart(2, "0");
+
+    $("#completedDaysCount").textContent = padded;
+    $("#completedDaysPct").textContent = stats.pctLabel;
+    $("#progressBarFill").style.width = `${stats.pct.toFixed(1)}%`;
+    const track = $("#progressBarTrack");
+    if (track) track.setAttribute("aria-valuenow", String(Number(stats.pct.toFixed(1))));
+
+    $("#statPrograms").textContent = String(stats.totalPrograms);
+    $("#statProgress").textContent = stats.pctLabel;
+    const challengeText = $("#challengeText");
+    if (challengeText) challengeText.textContent = `"30-Days-Of-C (Day ${padded}/30)"`;
+
+    const cmdDayBtn = $("#cmdDayBtn");
+    if (cmdDayBtn) {
+      cmdDayBtn.dataset.cmd = `day ${stats.completedDays}`;
+      cmdDayBtn.textContent = `day ${stats.completedDays}`;
+    }
+
+    BASE_PROJECTS[0].badges[1].text = `Day ${padded} / 30`;
+    BASE_PROJECTS[0].stats = `${stats.totalPrograms} C programs`;
+  }
 
   function renderDayDetail(dayNum) {
     const card = $("#dayDetailCard");
@@ -470,6 +510,7 @@
     renderDayDetail(selectedDay);
   }
 
+  updateChallengeUI();
   renderDayGrid();
 
   const LAB_DEMOS = {
@@ -918,7 +959,7 @@ int pallindrome(int number){
     }
     if (cmd === "help") {
       appendCmd(
-        "Commands: <strong>whoami</strong>, <strong>repos</strong>, <strong>day 1..5</strong>, <strong>lab</strong>, <strong>theme</strong>, <strong>github</strong>, <strong>clear</strong>"
+        `Commands: <strong>whoami</strong>, <strong>repos</strong>, <strong>day 1..${DAYS_DATA.length}</strong>, <strong>lab</strong>, <strong>theme</strong>, <strong>github</strong>, <strong>clear</strong>`
       );
       return;
     }
@@ -937,7 +978,7 @@ int pallindrome(int number){
       return;
     }
     if (cmd.startsWith("day")) {
-      const n = parseInt(cmd.replace(/\D+/g, ""), 10) || 5;
+      const n = parseInt(cmd.replace(/\D+/g, ""), 10) || DAYS_DATA.length;
       const d = DAYS_DATA.find((x) => x.day === n);
       if (d) {
         appendCmd(
@@ -946,7 +987,7 @@ int pallindrome(int number){
             .join("<br>")}`
         );
       } else {
-        appendCmd(`Day ${n} isn't pushed yet. Latest completed: Day 05 / 30.`);
+        appendCmd(`Day ${n} isn't pushed yet. Latest completed: Day ${String(DAYS_DATA.length).padStart(2, "0")} / 30.`);
       }
       return;
     }
@@ -1038,9 +1079,10 @@ int pallindrome(int number){
 
   async function syncGitHub() {
     try {
-      const [userRes, reposRes] = await Promise.all([
+      const [userRes, reposRes, treeRes] = await Promise.all([
         fetch(`https://api.github.com/users/${GITHUB_USER}`),
         fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`),
+        fetch(`https://api.github.com/repos/${GITHUB_USER}/30-Days-Of-C/git/trees/main?recursive=1`),
       ]);
       if (!userRes.ok || !reposRes.ok) return;
 
@@ -1051,6 +1093,42 @@ int pallindrome(int number){
       if (user.location) $("#ghLocation").textContent = user.location;
       if (typeof user.public_repos === "number") {
         $("#statRepos").textContent = String(user.public_repos);
+      }
+
+      if (treeRes.ok) {
+        const treeData = await treeRes.json();
+        const grouped = new Map();
+        (Array.isArray(treeData.tree) ? treeData.tree : []).forEach((item) => {
+          if (item.type !== "blob") return;
+          const match = /^Day-(\d+)\/.+\.c$/i.exec(item.path);
+          if (!match) return;
+          const dayNum = Number(match[1]);
+          if (!grouped.has(dayNum)) grouped.set(dayNum, []);
+          grouped.get(dayNum).push(item.path);
+        });
+
+        if (grouped.size > 0) {
+          Array.from(grouped.keys())
+            .sort((a, b) => a - b)
+            .forEach((dayNum) => {
+              const files = grouped.get(dayNum).sort();
+              const existing = DAYS_DATA.find((d) => d.day === dayNum);
+              if (existing) {
+                existing.files = files;
+              } else {
+                DAYS_DATA.push({
+                  day: dayNum,
+                  focus: "Daily C practice",
+                  summary: "Synced automatically from the 30-Days-Of-C repository on GitHub.",
+                  files,
+                });
+              }
+            });
+          DAYS_DATA.sort((a, b) => a.day - b.day);
+          selectedDay = DAYS_DATA[DAYS_DATA.length - 1].day;
+          updateChallengeUI();
+          renderDayGrid();
+        }
       }
 
       const knownUrls = new Set(BASE_PROJECTS.map((p) => p.url.toLowerCase()));
@@ -1067,14 +1145,10 @@ int pallindrome(int number){
           stats: `★ ${r.stargazers_count || 0}`,
         }));
 
-      if (extraRepos.length) {
-        allProjects = [
-          BASE_PROJECTS[0],
-          ...extraRepos,
-          ...BASE_PROJECTS.slice(1),
-        ];
-        renderProjects();
-      }
+      allProjects = extraRepos.length
+        ? [BASE_PROJECTS[0], ...extraRepos, ...BASE_PROJECTS.slice(1)]
+        : [...BASE_PROJECTS];
+      renderProjects();
 
       const badge = $("#syncBadge");
       badge.textContent = "live";

@@ -170,20 +170,20 @@
             <div class="code-line"><span class="tk-key">"role"</span>: <span class="tk-str">"BCA Student"</span>,</div>
             <div class="code-line"><span class="tk-key">"focus"</span>: [<span class="tk-str">"C"</span>, <span class="tk-str">"DSA"</span>, <span class="tk-str">"HTML/CSS/JS"</span>],</div>
             <div class="code-line"><span class="tk-key">"mode"</span>: <span class="tk-accent">"fundamentals + ai-workflows"</span>,</div>
-            <div class="code-line"><span class="tk-key">"challenge"</span>: <span class="tk-str">"30-Days-Of-C (Day 05/30)"</span></div>
+            <div class="code-line"><span class="tk-key">"challenge"</span>: <span class="tk-str" id="challengeText">"30-Days-Of-C (Day 06/30)"</span></div>
           </div>
 
           <div class="stat-grid">
             <div class="stat-item">
-              <span class="stat-value font-mono" id="statRepos">2</span>
+              <span class="stat-value font-mono" id="statRepos">3</span>
               <span class="stat-label">Public Repos</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value font-mono" id="statPrograms">15</span>
+              <span class="stat-value font-mono" id="statPrograms">18</span>
               <span class="stat-label">C Programs</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value font-mono" id="statProgress">16.7%</span>
+              <span class="stat-value font-mono" id="statProgress">20%</span>
               <span class="stat-label">30-Day Goal</span>
             </div>
           </div>
@@ -255,13 +255,13 @@
             <div class="progress-summary">
               <div>
                 <div class="progress-caption font-mono">Challenge Progress</div>
-                <div class="progress-big font-mono">Day <span id="completedDaysCount">05</span> / 30</div>
+                <div class="progress-big font-mono">Day <span id="completedDaysCount">06</span> / 30</div>
               </div>
-              <div class="progress-pct font-mono" id="completedDaysPct">16.7%</div>
+              <div class="progress-pct font-mono" id="completedDaysPct">20%</div>
             </div>
 
-            <div class="progress-bar-track" role="progressbar" aria-valuenow="16.7" aria-valuemin="0" aria-valuemax="100" aria-label="30 Days of C progress">
-              <div class="progress-bar-fill" id="progressBarFill" style="width: 16.7%;"></div>
+            <div class="progress-bar-track" id="progressBarTrack" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-label="30 Days of C progress">
+              <div class="progress-bar-fill" id="progressBarFill" style="width: 20%;"></div>
             </div>
 
             <div class="day-grid" id="dayGrid" aria-label="30-day progress tiles">
@@ -459,7 +459,7 @@
           type="text"
           id="cmdInput"
           class="cmd-input font-mono"
-          placeholder="Type a command (try: help, whoami, repos, day 5, theme)..."
+          placeholder="Type a command (try: help, whoami, repos, day 6, theme)..."
           autocomplete="off"
           spellcheck="false"
         />
@@ -468,7 +468,7 @@
       <div class="cmd-suggestions font-mono" id="cmdSuggestions">
         <button type="button" data-cmd="whoami">whoami</button>
         <button type="button" data-cmd="repos">repos</button>
-        <button type="button" data-cmd="day 5">day 5</button>
+        <button type="button" id="cmdDayBtn" data-cmd="day 6">day 6</button>
         <button type="button" data-cmd="lab">lab</button>
         <button type="button" data-cmd="theme">theme</button>
         <button type="button" data-cmd="github">github</button>

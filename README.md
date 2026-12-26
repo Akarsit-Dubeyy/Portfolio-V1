@@ -28,7 +28,7 @@ Designed to stay fast, lightweight, and easy to inspect — no build tools, no e
 - **Live GitHub Sync** — Fetches public profile stats and newly pushed repositories from GitHub's unauthenticated REST API, with an instant offline fallback.
 - **30 Days of C Tracker** — Interactive Day 01–30 grid linking directly to each completed folder and `.c` file on GitHub.
 - **Interactive Algorithm Lab** — Browser-native JavaScript ports of my actual C programs (`armstrong-range.c`, `decimal-to-binary.c`, `binary-to-decimal.c`, `prime-range.c`, `recursive-gcd.c`, `recursive-lcm.c`, and `recursive-palindrome.c`), displayed side by side with the original C code.
-- **Command Palette (`Ctrl+K`)** — Keyboard-accessible mini shell supporting `whoami`, `repos`, `day 1..5`, `lab`, `theme`, `github`, `help`, and `clear`.
+- **Command Palette (`Ctrl+K`)** — Keyboard-accessible mini shell supporting `whoami`, `repos`, `day 1..6+`, `lab`, `theme`, `github`, `help`, and `clear`.
 - **Responsive & Accessible** — Dark/light theme toggle persisted in `localStorage`, mobile navigation drawer, semantic HTML, and `prefers-reduced-motion` support.
 
 ## Tech Stack
